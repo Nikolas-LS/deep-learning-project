@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detector de Imagens IA</title>
+  <meta name="description" content="Envie uma imagem e uma rede neural estima se ela é uma foto real ou foi gerada por inteligência artificial.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23256abf'/%3E%3Cpath d='M9 21l4.5-5.5 3.5 4 2.5-3L23 21z' fill='%23fff'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <div class="marca">
+        <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M9 21l4.5-5.5 3.5 4 2.5-3L23 21z" fill="var(--acento-texto)"/>
+          <circle cx="21" cy="11" r="2.5" fill="var(--acento-texto)"/>
+        </svg>
+        <span class="marca__nome">Detector de Imagens IA</span>
+      </div>
+      <button type="button" class="botao botao--fantasma" id="alternar-tema" aria-label="Alternar entre tema claro e escuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="somente-leitor">Alternar tema</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <section class="introducao">
+      <h1>Esta imagem foi gerada por IA?</h1>
+      <p>Envie uma imagem e uma rede neural convolucional estima se ela é uma <strong>foto real</strong> ou foi criada por um
+        <strong>gerador de imagens</strong> como Stable Diffusion, DALL·E 3 ou Midjourney.</p>
+    </section>
+
+    <div id="aviso-modelo" class="aviso aviso--atencao" role="status" hidden></div>
+
+    <section class="painel" aria-labelledby="titulo-envio">
+      <h2 id="titulo-envio" class="somente-leitor">Enviar imagem</h2>
+
+      <!-- Estado inicial: área para soltar/escolher/colar a imagem -->
+      <div id="area-envio" class="area-envio">
+        <svg class="area-envio__icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 32V10m0 0l-8 8m8-8l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 30v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="area-envio__titulo">Arraste uma imagem para cá</p>
+        <p class="area-envio__dica">ou cole com <kbd>Ctrl</kbd> + <kbd>V</kbd> &middot; JPG, PNG ou WEBP, até 10&nbsp;MB</p>
+        <button type="button" class="botao botao--primario" id="botao-escolher">Escolher imagem</button>
+        <input type="file" id="arquivo" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+
+      <!-- Estados de análise: carregando, resultado ou erro -->
+      <div id="analise" class="analise" hidden>
+        <figure class="previa">
+          <img id="previa" alt="Imagem enviada para análise">
+          <figcaption id="nome-arquivo" class="previa__legenda"></figcaption>
+        </figure>
+
+        <div class="analise__lado" aria-live="polite">
+          <div id="carregando" class="carregando" hidden>
+            <span class="giro" aria-hidden="true"></span>
+            <p>Analisando a imagem&hellip;</p>
+          </div>
+
+          <div id="erro" class="aviso aviso--erro" role="alert" hidden>
+            <strong>Não foi possível analisar.</strong>
+            <span id="erro-texto"></span>
+          </div>
+
+          <div id="resultado" class="resultado" hidden>
+            <div class="veredito" id="veredito" data-tipo="incerto">
+              <span class="veredito__icone" id="veredito-icone" aria-hidden="true"></span>
+              <div>
+                <h3 class="veredito__titulo" id="veredito-titulo"></h3>
+                <p class="veredito__detalhe" id="veredito-detalhe"></p>
+              </div>
+            </div>
+
+            <div class="medidor">
+              <div class="medidor__cabecalho">
+                <span>Pontuação de IA</span>
+                <strong id="pontuacao-valor" class="medidor__valor"></strong>
+              </div>
+              <div class="medidor__barra" id="medidor-barra" role="img" aria-label="">
+                <div class="medidor__preenchimento"></div>
+                <div class="medidor__limiar" id="medidor-limiar"><span>limiar</span></div>
+              </div>
+              <div class="medidor__escala" aria-hidden="true">
+                <span>0% &middot; real</span>
+                <span>IA &middot; 100%</span>
+              </div>
+            </div>
+
+            <ul id="avisos" class="avisos-lista" hidden></ul>
+
+            <p class="resultado__meta" id="resultado-meta"></p>
+          </div>
+
+          <button type="button" class="botao botao--secundario" id="botao-outra" hidden>Analisar outra imagem</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="blocos" aria-label="Informações sobre o detector">
+      <article class="bloco">
+        <h2>Como interpretar</h2>
+        <p>A pontuação indica o quanto a imagem se parece com as geradas por IA que o modelo viu no treinamento. Valores
+          acima do limiar apontam para <em>IA</em>; abaixo, para <em>real</em>. Perto do limiar, o resultado é inconclusivo.</p>
+        <p class="bloco__nota">É uma estimativa estatística, não uma prova.</p>
+      </article>
+
+      <article class="bloco">
+        <h2>Limitações</h2>
+        <ul>
+          <li>Foi treinado com cenas do cotidiano (estilo MS&nbsp;COCO) e cinco geradores. Rostos, arte digital e geradores novos podem confundir o modelo.</li>
+          <li>Compressão forte, prints e redimensionamentos reduzem a confiabilidade.</li>
+          <li>As imagens são analisadas na memória e não ficam salvas no servidor.</li>
+        </ul>
+      </article>
+
+      <article class="bloco bloco--largo">
+        <h2>Sobre o modelo</h2>
+        <dl class="info" id="info-modelo">
+          <div><dt>Status</dt><dd>carregando&hellip;</dd></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de Deep Learning &middot; Dataset: MS&nbsp;COCOAI (Defactify) &middot; Rede neural convolucional em Keras</p>
+  </footer>
+
+  <noscript>
+    <p class="aviso aviso--atencao">Este site precisa de JavaScript para enviar e analisar imagens.</p>
+  </noscript>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

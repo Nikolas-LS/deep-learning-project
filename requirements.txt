@@ -1,0 +1,11 @@
+# Dependências para rodar o site LOCALMENTE (inferência).
+# O treinamento acontece no Google Colab (veja notebooks/treino_colab.ipynb).
+#
+# Dica (Windows): crie o ambiente virtual em uma pasta de caminho curto
+# (ex.: C:\detector-ia\.venv). O TensorFlow tem caminhos muito longos e a
+# instalação falha se o caminho total passar de 260 caracteres.
+
+flask>=3.0
+pillow>=10.0
+numpy>=1.26
+tensorflow>=2.18,<3

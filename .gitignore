@@ -1,0 +1,16 @@
+# ambiente virtual e caches (recrie com: python -m venv .venv ; pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# modelo treinado: vem do Google Drive (detector-ia/export/). Para versionar (~16 MB), remova a linha abaixo.
+modelo/*.keras
+
+# NUNCA versionar o dataset (7,5 GB) nem dados/saídas de teste
+*.parquet
+*.npy
+dados_amostra/
+saida/
+saida_teste/
+trabalho/
+trabalho_teste/
