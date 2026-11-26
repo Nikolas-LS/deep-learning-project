@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detector de Imagens IA</title>
   <meta name="description" content="Envie uma imagem e uma rede neural estima se ela é uma foto real ou foi gerada por inteligência artificial.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23256abf'/%3E%3Cpath d='M9 21l4.5-5.5 3.5 4 2.5-3L23 21z' fill='%23fff'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b7a48'/%3E%3Cpath d='M9 21l4.5-5.5 3.5 4 2.5-3L23 21z' fill='%23fff'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/css/estilo.css">
 </head>
 <body>
@@ -32,9 +32,16 @@
 
   <main id="conteudo" class="pagina">
     <section class="introducao">
-      <h1>Esta imagem foi gerada por IA?</h1>
-      <p>Envie uma imagem e uma rede neural convolucional estima se ela é uma <strong>foto real</strong> ou foi criada por um
-        <strong>gerador de imagens</strong> como Stable Diffusion, DALL·E 3 ou Midjourney.</p>
+      <div class="introducao__texto">
+        <h1>Esta imagem foi gerada por <span class="destaque">IA?</span></h1>
+        <p>Envie uma imagem e uma rede neural convolucional estima se ela é uma <strong>foto real</strong> ou foi criada por um
+          <strong>gerador de imagens</strong> como Stable Diffusion, DALL·E 3 ou Midjourney.</p>
+      </div>
+      <div class="enfeite" aria-hidden="true">
+        <span class="enfeite__foto"><span class="enfeite__cena"></span></span>
+        <span class="enfeite__selo">?</span>
+        <span class="enfeite__chip">IA</span>
+      </div>
     </section>
 
     <div id="aviso-modelo" class="aviso aviso--atencao" role="status" hidden></div>
@@ -107,7 +114,7 @@
     </section>
 
     <section class="blocos" aria-label="Informações sobre o detector">
-      <article class="bloco">
+      <article class="bloco bloco--verde">
         <h2>Como interpretar</h2>
         <p>A pontuação indica o quanto a imagem se parece com as geradas por IA que o modelo viu no treinamento. Valores
           acima do limiar apontam para <em>IA</em>; abaixo, para <em>real</em>. Perto do limiar, o resultado é inconclusivo.</p>
@@ -123,7 +130,7 @@
         </ul>
       </article>
 
-      <article class="bloco bloco--largo">
+      <article class="bloco bloco--largo bloco--escuro">
         <h2>Sobre o modelo</h2>
         <dl class="info" id="info-modelo">
           <div><dt>Status</dt><dd>carregando&hellip;</dd></div>

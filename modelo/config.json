@@ -1,0 +1,40 @@
+{
+  "nome_modelo": "EfficientNetB0 (transfer learning + data augmentation)",
+  "modelo_treinado": "efficientnet_aug",
+  "dataset": "MS COCOAI / Defactify (96 mil imagens: COCO real + SD 2.1, SDXL, SD 3, DALL-E 3, Midjourney v6)",
+  "tamanho_entrada": 224,
+  "pre_processamento": "recorte quadrado central + redimensionar (BICUBIC); pixels 0-255 (normalização dentro do modelo)",
+  "classes": {
+    "0": "real",
+    "1": "gerada por IA"
+  },
+  "limiar": 0.79,
+  "faixa_incerteza": 0.15,
+  "metricas_teste": {
+    "auc": 0.9972,
+    "acc_bal": 0.9811,
+    "f1_macro": 0.9806,
+    "recall_real": 0.9811,
+    "recall_ia": 0.9811,
+    "acuracia": 0.9811
+  },
+  "metricas_teste_oficial": {
+    "auc": 0.9631,
+    "acc_bal": 0.9301,
+    "f1_macro": 0.93,
+    "recall_real": 0.9301,
+    "recall_ia": 0.9301,
+    "acuracia": 0.9301
+  },
+  "teste_de_consistencia": {
+    "esperado": [
+      0.62419,
+      0.38925,
+      0.38728,
+      0.20775
+    ]
+  },
+  "versao_tensorflow": "2.21.0",
+  "versao_keras": "3.13.2",
+  "data_treino": "2026-11-26"
+}

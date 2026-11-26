@@ -1,0 +1,6 @@
+﻿Fontes usadas no site, distribuidas sob a SIL Open Font License 1.1 (https://openfontlicense.org):
+
+titulo.woff2  Bricolage Grotesque  https://github.com/ateliertriay/bricolage
+texto.woff2   Nunito               https://github.com/googlefonts/nunito
+
+Arquivos (subconjunto latino, peso variavel) obtidos pelo Fontsource: https://fontsource.org
