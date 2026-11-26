@@ -9,29 +9,29 @@
     "1": "gerada por IA"
   },
   "limiar": 0.79,
-  "faixa_incerteza": 0.15,
+  "faixa_incerteza": 0.05,
   "metricas_teste": {
-    "auc": 0.9972,
-    "acc_bal": 0.9811,
-    "f1_macro": 0.9806,
-    "recall_real": 0.9811,
-    "recall_ia": 0.9811,
-    "acuracia": 0.9811
+    "auc": 0.9969,
+    "acc_bal": 0.9762,
+    "f1_macro": 0.9576,
+    "recall_real": 0.9773,
+    "recall_ia": 0.9752,
+    "acuracia": 0.9755
   },
   "metricas_teste_oficial": {
-    "auc": 0.9631,
-    "acc_bal": 0.9301,
-    "f1_macro": 0.93,
-    "recall_real": 0.9301,
-    "recall_ia": 0.9301,
-    "acuracia": 0.9301
+    "auc": 0.9959,
+    "acc_bal": 0.9664,
+    "f1_macro": 0.9264,
+    "recall_real": 0.9829,
+    "recall_ia": 0.9499,
+    "acuracia": 0.9554
   },
   "teste_de_consistencia": {
     "esperado": [
-      0.62419,
-      0.38925,
-      0.38728,
-      0.20775
+      0.62731,
+      0.38652,
+      0.38835,
+      0.20977
     ]
   },
   "versao_tensorflow": "2.21.0",

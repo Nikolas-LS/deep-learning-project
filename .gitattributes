@@ -1,0 +1,6 @@
+# arquivos binários: o Git não deve converter fins de linha
+*.keras binary
+*.woff2 binary
+
+# scripts do Windows precisam de CRLF
+*.bat text eol=crlf

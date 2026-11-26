@@ -6,18 +6,24 @@ Projeto de Deep Learning: uma rede neural convolucional que recebe uma imagem e 
 - **Modelo final:** EfficientNetB0 (transfer learning do ImageNet) com *data augmentation*, entrada 224×224.
 - **Treino:** Google Colab (GPU gratuita). **Uso:** no seu PC, sem GPU.
 
-## Estado atual (12/11/2026)
+## Estado atual (26/11/2026)
 
-- **Feito e testado em escala reduzida:** o notebook rodou de ponta a ponta na CPU, em modo teste, com amostras reais do dataset; o site passou em 38 verificações automáticas no navegador (upload, arrastar e colar, os 3 veredictos, erros, tema claro/escuro, celular) e em testes da API (vários formatos, imagem de 6000×4000, arquivo corrompido, arquivo acima de 10 MB, "bomba de descompressão").
-- **Ainda não feito:** o treino de verdade no Colab (GPU + dataset completo). **Por isso ainda não existem números reais de desempenho**: os que aparecem nos testes locais não significam nada.
-- **Próximo passo:** treinar no Colab (Passo 1), copiar o modelo para `modelo/` (Passo 2), testar com imagens suas e então escrever o relatório e preparar a apresentação com os resultados reais (veja "Próximos passos e entrega").
+- **Treino concluído** no Colab (GPU + dataset completo). Modelo e `config.json` estão em `modelo/` (limiar 0,79; faixa de incerteza ±0,05).
+- **Site testado localmente com o modelo real:** 38/38 verificações no Edge, testes da API (formatos, limites e arquivos inválidos), paridade do pré-processamento e teste de consistência do modelo sem avisos.
+
+| EfficientNetB0 com augmentation | AUC | acurácia balanceada | F1 macro | recall real | recall IA |
+|---|---|---|---|---|---|
+| Teste limpo | 0,9969 | 97,6 % | 0,9576 | 97,7 % | 97,5 % |
+| Teste oficial (perturbado) | 0,9959 | 96,6 % | 0,9264 | 98,3 % | 95,0 % |
+
+- **Pendente:** testar com imagens de fora do dataset (seção 12 do notebook) e escrever o relatório (veja "Próximos passos e entrega").
 
 ## Estrutura
 
 ```
 detector-ia/
 ├── notebooks/treino_colab.ipynb   # tudo do treino: dados, análise, modelos, avaliação, exportação
-├── modelo/                        # coloque aqui detector.keras e config.json (saída do notebook)
+├── modelo/                        # modelo treinado: detector.keras e config.json (saída do notebook)
 ├── app/
 │   ├── app.py                     # servidor Flask (API + arquivos estáticos)
 │   ├── inferencia.py              # carrega o modelo e prevê (mesmo pré-processamento do treino)
@@ -25,6 +31,7 @@ detector-ia/
 ├── ferramentas/                   # testes automáticos do site e do notebook (veja ferramentas/LEIAME.md)
 ├── docs/atividade.md              # enunciado da disciplina e critérios de nota
 ├── CLAUDE.md                      # contexto para continuar o trabalho com o Claude Code
+├── configurar.bat                 # prepara um computador novo (ambiente e dependências)
 ├── iniciar_site.bat               # atalho para subir o site
 ├── requirements.txt
 └── README.md
@@ -74,21 +81,26 @@ Para medir como o modelo se sai **fora do dataset**: no Google Drive, crie `dete
 
 ## Passo 2 — Rodar o site no seu PC (Windows)
 
-1. Copie `detector.keras` e `config.json` para a pasta `modelo/`.
-2. No PowerShell, dentro da pasta do projeto:
+O modelo treinado já vem no repositório (pasta `modelo/`). Não é preciso treinar de novo.
+
+1. Instale o **Python 3.13** (uma vez só). No PowerShell:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app\app.py
+winget install --id Python.Python.3.13 -e --source winget --scope user
 ```
 
-3. Abra **http://127.0.0.1:5000** no navegador, arraste uma imagem (ou clique, ou cole com Ctrl+V) e veja o resultado.
+2. Dê dois cliques em **`configurar.bat`** (cria o `.venv` e instala as dependências; precisa de internet e de uns 2 GB livres).
+3. Dê dois cliques em **`iniciar_site.bat`**. O navegador abre em **http://127.0.0.1:5000**; arraste uma imagem (ou clique, ou cole com Ctrl+V). Deixe a janela do servidor aberta.
 
-Atalho: dê dois cliques em `iniciar_site.bat` (usa o `.venv`, sobe o servidor e abre o navegador).
+Sem os atalhos, no PowerShell, dentro da pasta do projeto:
 
-Testado com Python 3.13, TensorFlow 2.21 e Keras 3.15. Neste computador o ambiente virtual já está criado em `.venv` (se você mover a pasta, recrie-o com os comandos acima).
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app\app.py
+```
+
+Testado com Python 3.13, TensorFlow 2.21.0 e Keras 3.13.2 (as versões do treino, fixadas no `requirements.txt`). O `.venv` não vai para o Git: se mover a pasta ou trocar de computador, recrie-o.
 
 ### Problemas comuns
 
@@ -96,7 +108,7 @@ Testado com Python 3.13, TensorFlow 2.21 e Keras 3.15. Neste computador o ambien
 |---|---|
 | `pip install` falha com `No such file or directory ... tensorflow\include\...` | Caminho da pasta longo demais (limite de 260 caracteres do Windows). Mova o projeto para um caminho curto, como `C:\detector-ia`, e recrie o `.venv`. |
 | Banner "Modelo não encontrado" no site | Faltam `detector.keras` e `config.json` na pasta `modelo/`. |
-| Erro de versão ao carregar o modelo | Instale um Keras igual ou mais novo que o do Colab. A versão usada no treino está em `modelo/config.json` (`versao_keras`). |
+| Erro de versão ao carregar o modelo | Rode `configurar.bat` de novo. Se retreinar com outra versão, ajuste o `requirements.txt` para a de `modelo/config.json` (`versao_keras`). |
 | Porta 5000 ocupada | `$env:PORT=5001; python app\app.py` |
 
 ## Como funciona
@@ -149,7 +161,12 @@ Testado com Python 3.13, TensorFlow 2.21 e Keras 3.15. Neste computador o ambien
 
 ## Levar o projeto para outro computador
 
-- **Pelo GitHub:** `git clone https://github.com/Nikolas-LS/deep-learning-project.git`. O repositório não inclui a `.venv` nem o modelo treinado (`modelo/*.keras`, que vem do Google Drive). Recrie o ambiente com os comandos do Passo 2, num caminho curto.
-- Ou copie a pasta `detector-ia/` **sem a `.venv`** (ela tem caminhos absolutos e ~2 GB; o resto do projeto tem menos de 1 MB).
-- Os modelos treinados e as figuras ficam no seu Google Drive (`detector-ia/`), acessíveis de qualquer lugar.
-- Para continuar com o Claude Code, abra a conversa **dentro da pasta `detector-ia/`**: o `CLAUDE.md` carrega o contexto do projeto e da atividade.
+- **Pelo GitHub:** clone em um caminho curto (o TensorFlow não instala em caminhos longos) e siga o Passo 2:
+
+```powershell
+git clone https://github.com/Nikolas-LS/deep-learning-project.git C:\detector-ia
+```
+
+- O repositório inclui o código, o notebook e o modelo usado no site. Não inclui a `.venv` (recriada pelo `configurar.bat`) nem o dataset (7,5 GB, baixado do Hugging Face pelo notebook).
+- Os outros modelos treinados e as figuras ficam no seu Google Drive (`detector-ia/`).
+- Para continuar com o Claude Code, abra a conversa **dentro da pasta do projeto**: o `CLAUDE.md` carrega o contexto do projeto e da atividade.

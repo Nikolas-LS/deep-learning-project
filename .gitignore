@@ -1,10 +1,9 @@
-# ambiente virtual e caches (recrie com: python -m venv .venv ; pip install -r requirements.txt)
+# ambiente virtual e caches (recrie com configurar.bat)
 .venv/
 __pycache__/
 *.pyc
 
-# modelo treinado: vem do Google Drive (detector-ia/export/). Para versionar (~16 MB), remova a linha abaixo.
-modelo/*.keras
+# o modelo treinado (modelo/detector.keras, ~16 MB) É versionado, para o site funcionar logo após o clone
 
 # NUNCA versionar o dataset (7,5 GB) nem dados/saídas de teste
 *.parquet

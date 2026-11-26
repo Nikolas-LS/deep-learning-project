@@ -4,8 +4,12 @@
 # Dica (Windows): crie o ambiente virtual em uma pasta de caminho curto
 # (ex.: C:\detector-ia\.venv). O TensorFlow tem caminhos muito longos e a
 # instalação falha se o caminho total passar de 260 caracteres.
+#
+# Use Python 3.13. TensorFlow e Keras estão fixados nas versões do treino
+# (veja modelo/config.json).
 
 flask>=3.0
 pillow>=10.0
 numpy>=1.26
-tensorflow>=2.18,<3
+tensorflow==2.21.0
+keras==3.13.2
