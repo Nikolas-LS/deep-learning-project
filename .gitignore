@@ -5,11 +5,8 @@ __pycache__/
 
 # o modelo treinado (modelo/detector.keras, ~16 MB) É versionado, para o site funcionar logo após o clone
 
-# NUNCA versionar o dataset (7,5 GB) nem dados/saídas de teste
+# NUNCA versionar o dataset (7,5 GB) nem as saídas do notebook rodado fora do Colab
 *.parquet
 *.npy
-dados_amostra/
 saida/
-saida_teste/
 trabalho/
-trabalho_teste/

@@ -1,7 +1,7 @@
 """Carregamento do modelo e inferência para o site.
 
 O pré-processamento aqui PRECISA ser idêntico ao do notebook de treino
-(`notebooks/treino_colab.ipynb`, função `preparar_imagem`). Os parâmetros ficam
+(`notebooks/treino_modelo_colab.ipynb`, função `preparar_imagem`). Os parâmetros ficam
 em `modelo/config.json` e são lidos na inicialização.
 
 Contrato do modelo (gerado pelo notebook):
@@ -113,7 +113,7 @@ class Detector:
         if not arquivo_modelo.exists():
             self.erro = (
                 f"Modelo não encontrado em '{arquivo_modelo}'. Treine o modelo no Colab "
-                "(notebooks/treino_colab.ipynb) e copie 'detector.keras' e 'config.json' "
+                "(notebooks/treino_modelo_colab.ipynb) e copie 'detector.keras' e 'config.json' "
                 "para a pasta 'modelo/'."
             )
             return

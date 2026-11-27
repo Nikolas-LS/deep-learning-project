@@ -1,5 +1,5 @@
 # Dependências para rodar o site LOCALMENTE (inferência).
-# O treinamento acontece no Google Colab (veja notebooks/treino_colab.ipynb).
+# O treinamento acontece no Google Colab (veja notebooks/treino_modelo_colab.ipynb).
 #
 # Dica (Windows): crie o ambiente virtual em uma pasta de caminho curto
 # (ex.: C:\detector-ia\.venv). O TensorFlow tem caminhos muito longos e a

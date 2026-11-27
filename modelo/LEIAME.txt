@@ -1,8 +1,0 @@
-Esta pasta ja vem com o modelo usado no site. Se retreinar, substitua os dois arquivos gerados
-pelo notebook de treino (notebooks/treino_colab.ipynb):
-
-  detector.keras   -> o modelo treinado
-  config.json      -> tamanho de entrada, limiar de decisão e métricas
-
-Eles ficam no seu Google Drive em detector-ia/export/ (e também no modelo_para_o_site.zip baixado no fim do notebook).
-Sem esses arquivos o site abre, mas avisa que o modelo não foi encontrado.

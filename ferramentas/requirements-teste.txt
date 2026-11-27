@@ -1,7 +1,0 @@
-# Extras para testar o NOTEBOOK localmente (ferramentas/rodar_notebook.py). O site não precisa disto.
--r ../requirements.txt
-pandas
-pyarrow
-matplotlib
-scikit-learn
-huggingface_hub
